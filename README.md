@@ -4,10 +4,10 @@
 
 **A memory sync tool that lets web Gemini, Codex, and Antigravity share the same project memory (with a customizable chibi Gemini desktop pet)**
 
-**[简体中文](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/README_ZH.md)** · [Windows x64 ZIP](https://github.com/Nicole-Reeyn-mio/MemCourier/releases/download/v0.6.0/MemCourier-v0.6.0-win64.zip) · [PyPI](https://pypi.org/project/memcourier/) · [How it works](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/docs/WORKFLOW.md)
+**[简体中文](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/README_ZH.md)** · [Windows x64 ZIP](https://github.com/Nicole-Reeyn-mio/MemCourier/releases/download/v0.6.0/MemCourier-v0.6.0-win64.zip) · [PyPI](https://pypi.org/project/memcourier/) · [How it works](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/docs/WORKFLOW.md)
 
 [![PyPI](https://img.shields.io/pypi/v/memcourier.svg)](https://pypi.org/project/memcourier/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/LICENSE)
 [![Tests and release](https://github.com/Nicole-Reeyn-mio/MemCourier/actions/workflows/release.yml/badge.svg)](https://github.com/Nicole-Reeyn-mio/MemCourier/actions/workflows/release.yml)
 
 ![Two MemCourier skins showing a greeting, a successful update and a revision conflict](https://raw.githubusercontent.com/Nicole-Reeyn-mio/MemCourier/v0.6.0/docs/pet-bubbles-dark.png)
@@ -130,6 +130,6 @@ Exit the old pet first. The new client copies your local settings while keeping 
 
 ---
 
-[Workflow diagram](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/docs/WORKFLOW.md) · [Detailed guide in Chinese](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/docs/GUIDE_ZH.md) · [Changelog](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/CHANGELOG.md) · [Report an issue](https://github.com/Nicole-Reeyn-mio/MemCourier/issues)
+[Workflow diagram](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/docs/WORKFLOW.md) · [Detailed guide in Chinese](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/docs/GUIDE_ZH.md) · [Changelog](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/Nicole-Reeyn-mio/MemCourier/issues)
 
-MemCourier is [MIT licensed](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/LICENSE). The pet artwork and sounds come from [Antigravity Observer](https://github.com/yunjuanyunshu114-byte/antigravity-observer). See [third-party notices](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/THIRD_PARTY_LICENSES.md).
+MemCourier is [MIT licensed](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/LICENSE). The pet artwork and sounds come from [Antigravity Observer](https://github.com/yunjuanyunshu114-byte/antigravity-observer). See [third-party notices](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/THIRD_PARTY_LICENSES.md).

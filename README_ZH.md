@@ -4,10 +4,10 @@
 
 **让网页端 Gemini、Codex 和 Antigravity 共享同一份项目记忆的同步工具（附带 Q 版 Gemini 桌宠，可自定义）**
 
-[English](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/README.md) · [下载 Windows 便携版](https://github.com/Nicole-Reeyn-mio/MemCourier/releases/download/v0.6.0/MemCourier-v0.6.0-win64.zip) · [PyPI 主页](https://pypi.org/project/memcourier/) · [工作原理图](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/docs/WORKFLOW.md)
+[English](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/README.md) · [下载 Windows 便携版](https://github.com/Nicole-Reeyn-mio/MemCourier/releases/download/v0.6.0/MemCourier-v0.6.0-win64.zip) · [PyPI 主页](https://pypi.org/project/memcourier/) · [工作原理图](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/docs/WORKFLOW.md)
 
 [![PyPI](https://img.shields.io/pypi/v/memcourier.svg)](https://pypi.org/project/memcourier/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/LICENSE)
 [![Tests and release](https://github.com/Nicole-Reeyn-mio/MemCourier/actions/workflows/release.yml/badge.svg)](https://github.com/Nicole-Reeyn-mio/MemCourier/actions/workflows/release.yml)
 
 ![双皮肤桌宠展示问候、更新成功与版本冲突提示](https://raw.githubusercontent.com/Nicole-Reeyn-mio/MemCourier/v0.6.0/docs/pet-bubbles-dark.png)
@@ -128,6 +128,6 @@ CLI 全平台通用；非 Windows 系统如需启用桌宠界面，请安装可�
 
 ---
 
-[工作原理图](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/docs/WORKFLOW.md) · [完整中文手册](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/docs/GUIDE_ZH.md) · [更新日志](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/CHANGELOG.md) · [反馈问题](https://github.com/Nicole-Reeyn-mio/MemCourier/issues)
+[工作原理图](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/docs/WORKFLOW.md) · [完整中文手册](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/docs/GUIDE_ZH.md) · [更新日志](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/CHANGELOG.md) · [反馈问题](https://github.com/Nicole-Reeyn-mio/MemCourier/issues)
 
-MemCourier 基于 [MIT License](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/LICENSE) 开源。桌宠美术与音效素材源自 [Antigravity Observer](https://github.com/yunjuanyunshu114-byte/antigravity-observer)，详见 [第三方授权声明](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/v0.6.0/THIRD_PARTY_LICENSES.md)。
+MemCourier 基于 [MIT License](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/LICENSE) 开源。桌宠美术与音效素材源自 [Antigravity Observer](https://github.com/yunjuanyunshu114-byte/antigravity-observer)，详见 [第三方授权声明](https://github.com/Nicole-Reeyn-mio/MemCourier/blob/main/THIRD_PARTY_LICENSES.md)。
