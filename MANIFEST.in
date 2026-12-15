@@ -1,0 +1,4 @@
+include README_ZH.md CHANGELOG.md
+include docs/*.md docs/*.png
+include scripts/*.py scripts/*.ps1 scripts/*.ico scripts/*.txt scripts/licenses/*.txt
+include tests/smoke_install.py tests/render_projects.py tests/render_pet_preview.py

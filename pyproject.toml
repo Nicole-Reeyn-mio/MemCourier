@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memcourier"
+version = "0.6.0"
+description = "Lightweight Memory Sync for Gemini, Codex & Antigravity"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+authors = [{name = "MemCourier Contributors"}]
+keywords = ["gemini", "codex", "antigravity", "ai-memory", "memory-sync", "desktop-pet"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: Win32 (MS Windows)",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Utilities",
+]
+dependencies = ["PySide6>=6.7; sys_platform == 'win32'"]
+
+[project.urls]
+Homepage = "https://github.com/Nicole-Reeyn-mio/MemCourier"
+Repository = "https://github.com/Nicole-Reeyn-mio/MemCourier"
+Issues = "https://github.com/Nicole-Reeyn-mio/MemCourier/issues"
+Releases = "https://github.com/Nicole-Reeyn-mio/MemCourier/releases"
+
+[project.optional-dependencies]
+pet = ["PySide6>=6.7"]
+dev = ["pytest>=8", "PySide6>=6.7"]
+build = ["build>=1.2", "twine>=6", "readme-renderer[md]>=44", "pyinstaller>=6.16; sys_platform == 'win32'"]
+
+[project.scripts]
+memcourier = "memcourier.cli:run"
+memc = "memcourier.cli:run"
+
+[project.gui-scripts]
+memcourier-pet = "memcourier.pet.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["memcourier", "memcourier.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+memcourier = ["templates/*.md", "pet/assets/skins/*/*.png", "pet/assets/sounds/*.wav"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

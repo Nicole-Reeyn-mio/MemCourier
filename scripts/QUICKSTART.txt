@@ -1,0 +1,16 @@
+MemCourier | Windows x64
+
+将整个 ZIP 解压到独立目录，保留 _internal 文件夹，双击 MemCourier.exe。
+右键桌宠，选择「接入新项目…」，选择项目目录，检查项目代号。
+如只想在本机使用，请取消勾选 Drive 发布。启用时请选择已同步的文件夹，
+确认项目摘要可以共享。按完成页提示复制 Gemini Skill，绑定快照文件。
+单击查看提示，双击预览回写，按住拖动。三次轻戳请稍作间隔以避开双击。
+右键可切换皮肤、设置音量或退出。托盘图标可显示或隐藏桌宠。
+偏好和登记保存在用户主目录的 .config/memcourier 下。退出后再升级。
+仅从官方 Releases 下载，核对 SHA256。开源许可见同目录两份授权文件。
+
+Extract the entire ZIP, keep _internal beside MemCourier.exe and double-click
+MemCourier.exe. Right-click the pet to enroll a project, change skins or quit.
+Uncheck Drive publishing to stay local. Review the snapshot before sharing.
+Settings live under ~/.config/memcourier. Quit the app before upgrading.
+https://github.com/Nicole-Reeyn-mio/MemCourier/releases

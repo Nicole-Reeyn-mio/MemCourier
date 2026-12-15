@@ -1,0 +1,120 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - name: Match the tag to the package version
+        run: |
+          python -c "import os,tomllib; v=tomllib.load(open('pyproject.toml','rb'))['project']['version']; assert os.environ['GITHUB_REF_NAME']=='v'+v, v"
+      - run: python -m pip install -e ".[dev,build]"
+      - run: python -m pytest -q
+      - run: python -m build
+      - run: python -m twine check --strict dist/*.whl dist/*.tar.gz
+      - name: Exercise the wheel outside the checkout
+        shell: pwsh
+        run: |
+          $wheel = (Get-Item dist/*.whl).FullName
+          Copy-Item tests/smoke_install.py $env:RUNNER_TEMP
+          Set-Location $env:RUNNER_TEMP
+          python -m venv clean
+          if ($LASTEXITCODE) { exit 1 }
+          ./clean/Scripts/python.exe -m pip install $wheel
+          if ($LASTEXITCODE) { exit 1 }
+          ./clean/Scripts/python.exe -m pip check
+          if ($LASTEXITCODE) { exit 1 }
+          ./clean/Scripts/python.exe smoke_install.py
+      - name: Build and verify the onedir archive
+        shell: pwsh
+        run: ./scripts/build_win.ps1
+      - name: Check package contents and rendered READMEs
+        run: python scripts/check_release.py
+      - name: Check the extracted GUI in both path layouts
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python scripts/check_portable.py
+      - uses: actions/upload-artifact@v5
+        with:
+          name: python-dist
+          if-no-files-found: error
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+      - uses: actions/upload-artifact@v5
+        with:
+          name: win64
+          if-no-files-found: error
+          path: |
+            dist/MemCourier-v*-win64.zip
+            dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v5
+        with:
+          name: release-notes
+          if-no-files-found: error
+          path: docs/RELEASE-${{ github.ref_name }}.md
+
+  pypi:
+    needs: windows
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/memcourier/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: python-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: win64
+          path: release
+      - uses: actions/download-artifact@v6
+        with:
+          name: python-dist
+          path: release
+      - uses: actions/download-artifact@v6
+        with:
+          name: release-notes
+          path: notes
+      - name: Publish the verified packages and release notes
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          zip="MemCourier-${GITHUB_REF_NAME}-win64.zip"
+          sha256sum -c SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --notes-file "../notes/RELEASE-${GITHUB_REF_NAME}.md" \
+            --title "MemCourier $GITHUB_REF_NAME" "$zip" *.whl *.tar.gz SHA256SUMS.txt
